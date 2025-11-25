@@ -1,16 +1,9 @@
-import React, { useState, useEffect } from 'react';
-import { AppProvider, useAuth } from './context';
-import { LoadingSpinner } from './components/shared';
-import { Page } from './types';
+import { useState, useEffect } from 'react';
 
-// Pages
-import { Home } from './pages/Home';
-import { Login } from './pages/Login';
-import { Signup } from './pages/Signup';
-import { Dashboard } from './pages/Dashboard';
-import { Pantry } from './pages/Pantry';
-import { Recipes } from './pages/Recipes';
-import { Profile } from './pages/Profile';
+import { LoadingSpinner } from './components/shared';
+import { AppProvider, useAuth } from './context';
+import { Login, Signup, Dashboard, Pantry, Recipes, Profile, Home } from './pages';
+import { Page } from './typings';
 
 /**
 * Componente interno que gerencia roteamento e autenticação
@@ -53,27 +46,27 @@ function AppContent() {
   // Rotas públicas (sem autenticação)
   if (!user) {
     switch (currentPage) {
-      case 'login':
-        return <Login onNavigate={navigate} />;
-      case 'signup':
-        return <Signup onNavigate={navigate} />;
-      default:
-        return <Home onNavigate={navigate} />;
+    case 'login':
+      return <Login onNavigate={navigate} />;
+    case 'signup':
+      return <Signup onNavigate={navigate} />;
+    default:
+      return <Home onNavigate={navigate} />;
     }
   }
 
   // Rotas privadas (requerem autenticação)
   switch (currentPage) {
-    case 'dashboard':
-      return <Dashboard onNavigate={navigate} />;
-    case 'pantry':
-      return <Pantry onNavigate={navigate} />;
-    case 'recipes':
-      return <Recipes onNavigate={navigate} />;
-    case 'profile':
-      return <Profile onNavigate={navigate} />;
-    default:
-      return <Dashboard onNavigate={navigate} />;
+  case 'dashboard':
+    return <Dashboard onNavigate={navigate} />;
+  case 'pantry':
+    return <Pantry onNavigate={navigate} />;
+  case 'recipes':
+    return <Recipes onNavigate={navigate} />;
+  case 'profile':
+    return <Profile onNavigate={navigate} />;
+  default:
+    return <Dashboard onNavigate={navigate} />;
   }
 }
 

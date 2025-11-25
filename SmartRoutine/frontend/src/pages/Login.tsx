@@ -1,20 +1,16 @@
-import React, { useState } from 'react';
-import { Button } from '../components/ui/button';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../components/ui/card';
-import { Input } from '../components/ui/input';
-import { Label } from '../components/ui/label';
-import { Separator } from '../components/ui/separator';
-import { AlertMessage } from '../components/shared/AlertMessage';
-import { LoadingSpinner } from '../components/shared/LoadingSpinner';
-import { useAuth } from '../context/AuthContext';
-import { getErrorMessage } from '../services/errorHandler';
 import { ArrowLeft, Mail, Lock, Eye, EyeOff } from 'lucide-react';
-import smartRoutineLogo from '../assets/logo.png';
-import { Page } from '@/types';
+import React, { useState } from 'react';
 
-interface LoginProps {
-  onNavigate: (page: Page) => void;
-}
+import smartRoutineLogo from '@/assets/logo.png';
+import { LoadingSpinner, AlertMessage } from '@/components/shared';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { Separator } from '@/components/ui/separator';
+import { useAuth } from '@/context';
+import { getErrorMessage } from '@/services';
+import { LoginProps } from '@/typings';
 
 export const Login: React.FC<LoginProps> = ({ onNavigate }) => {
   const { login } = useAuth();
